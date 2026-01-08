@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>SecureWebGuard Dashboard</title>
+<link rel="stylesheet" href="{% static 'security/style.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="header"><h1>🛡 SecureWebGuard SOC Dashboard</h1></div>
+<div class="container">
+    <div class="card"><h2>Attacks</h2><p>{{ attacks }}</p></div>
+    <div class="card"><h2>Blocked IPs</h2><p>{{ blocked }}</p></div>
+    <div class="card"><h2>File Changes</h2><p>{{ files }}</p></div>
+    <div class="chart-box"><canvas id="c"></canvas></div>
+    <div class="table-box">
+        <h2>Blocked IPs</h2>
+        <table>
+            <tr><th>IP</th><th>Action</th></tr>
+            {% for ip in blocked_ips %}
+            <tr><td>{{ ip.ip }}</td><td><a class="btn" href="/unblock/{{ ip.id }}/">Unblock</a></td></tr>
+            {% empty %}<tr><td colspan="2">None</td></tr>{% endfor %}
+        </table>
+    </div>
+</div>
+<script>
+new Chart(document.getElementById('c'), {
+    type:'bar',
+    data:{labels:['Attacks','Blocked','Files'],
+          datasets:[{data:[{{ attacks }},{{ blocked }},{{ files }}],
+                     backgroundColor:['#ef4444','#14b8a6','#facc15']}]}
+});
+</script>
+</body>
+</html>
